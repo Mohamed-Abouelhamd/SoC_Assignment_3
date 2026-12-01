@@ -1,0 +1,18 @@
+{
+  "completed": true,
+  "exit_code": 0,
+  "clock_hz": 1000000000,
+  "step_events": 3029299,
+  "final_time_ns": 3029299,
+  "roi_begin_seen": true,
+  "roi_end_seen": true,
+  "roi_begin_ns": 2838290,
+  "roi_end_ns": 2966530,
+  "roi_data_misses": 32076,
+  "all_cache_misses": 72339,
+  "counts": {
+    "D$:read": 19422,
+    "D$:write": 51289,
+    "I$:read": 1628
+  }
+}

@@ -1,0 +1,19 @@
+MESS_KERNEL_COMPLETE reads=100 pause=0 elements=64000 passes=4
+D$ Bytes Read:            1940436
+D$ Bytes Written:         4027925
+D$ Read Accesses:         336362
+D$ Write Accesses:        506610
+D$ Read Misses:           35395
+D$ Write Misses:          35225
+D$ Writebacks:            36187
+D$ Miss Rate:             8.378%
+I$ Bytes Read:            6516371322912178
+I$ Bytes Written:         0
+I$ Read Accesses:         3030624
+I$ Write Accesses:        0
+I$ Read Misses:           1634
+I$ Write Misses:          0
+I$ Writebacks:            0
+I$ Miss Rate:             0.054%
+
+Info: /OSCI/SystemC: Simulation stopped by user.

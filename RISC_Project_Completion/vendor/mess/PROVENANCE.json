@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/bsc-mem/Mess-benchmark",
+  "commit": "bdf1beb8f7619e7bdff5b5a58f2dc78a6bd1830a",
+  "source_directory": "CPU/Actual-hardware/RISC-V/SiFive-HiFive-Unmatched-FU740-C000/mess/src/stream_mpi/src",
+  "unmodified_files": {
+    "utils.c": "cff02d92526e45c5e05b5196317256f3635cfa634b35d0a3e922237fdc0d90f8",
+    "utils.h": "7384c4f6914d55874dd1747431f9d6721f10e5a14595e0dd6ff307e466e57110",
+    "nop.c": "0e54c09cc2b6ada6d44d6660cbfb270c8bd22541f017427eaeb5d607e81ad09b"
+  },
+  "port": "MPI/infinite-loop launcher replaced with workload/mess_driver.cpp; upstream kernels unchanged; -include cstdint supplied by compiler"
+}

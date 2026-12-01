@@ -1,0 +1,11 @@
+{
+  "read_percent": 50,
+  "pause": 10,
+  "elements_per_array": 64000,
+  "passes": 4,
+  "data_cache": "64:8:64",
+  "instruction_cache": "64:8:64",
+  "clock_hz": 1000000000,
+  "cache_format": "sets:ways:line_bytes",
+  "measurement": "User-mode instructions between roi_begin and roi_end; warm cache state retained"
+}

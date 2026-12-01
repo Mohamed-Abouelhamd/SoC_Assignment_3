@@ -1,0 +1,75 @@
+diff --git a/riscv/cachesim.cc b/riscv/cachesim.cc
+index 24e87d37..b6785faa 100644
+--- a/riscv/cachesim.cc
++++ b/riscv/cachesim.cc
+@@ -1,3 +1,4 @@
++#include "risc_project_hooks.h"
+ // See LICENSE for license details.
+ 
+ #include "cachesim.h"
+@@ -132,6 +133,7 @@ void cache_sim_t::access(uint64_t addr, size_t bytes, bool store)
+   }
+ 
+   store ? write_misses++ : read_misses++;
++  risc_project_cache_miss(name.c_str(), addr, bytes, store);
+   if (log)
+   {
+     std::cerr << name << " "
+diff --git a/riscv/sim.cc b/riscv/sim.cc
+index 1e08490d..47c267a3 100644
+--- a/riscv/sim.cc
++++ b/riscv/sim.cc
+@@ -1,3 +1,4 @@
++#include "risc_project_hooks.h"
+ // See LICENSE for license details.
+ 
+ #include "config.h"
+@@ -532,30 +533,11 @@ void sim_t::idle()
+ {
+   if (done())
+     return;
+-
+-  if (debug || ctrlc_pressed)
+-    interactive();
+-  else {
+-    if (instruction_limit.has_value()) {
+-      if (*instruction_limit < INTERLEAVE) {
+-        // Final step.
+-        step(*instruction_limit);
+-        htif_exit(0);
+-        *instruction_limit = 0;
+-        return;
+-      }
+-      *instruction_limit -= INTERLEAVE;
+-    }
+-    step(INTERLEAVE);
+-  }
+-
+-  if (remote_bitbang) {
+-    remote_bitbang->tick();
+-    if (!debug && !instruction_limit && debug_module && debug_module->harts_parked()) {
+-      remote_bitbang->wait(RBB_PARKED_WAIT_MS);
+-      remote_bitbang->tick();
+-    }
+-  }
++  risc_project_wait_for_edge();
++  auto* core = get_core(0);
++  risc_project_before_step(core->get_state()->pc, core->get_state()->prv);
++  step(1);
++  risc_project_after_step();
+ }
+ 
+ void sim_t::read_chunk(addr_t taddr, size_t len, void* dst)
+diff --git a/spike_main/spike.cc b/spike_main/spike.cc
+index 1e0c45d2..d2f5d82a 100644
+--- a/spike_main/spike.cc
++++ b/spike_main/spike.cc
+@@ -323,7 +323,7 @@ static std::vector<size_t> parse_hartids(const char *s)
+   return hartids;
+ }
+ 
+-int main(int argc, char** argv)
++int spike_embedded_main(int argc, char** argv)
+ {
+   bool debug = false;
+   bool halted = false;

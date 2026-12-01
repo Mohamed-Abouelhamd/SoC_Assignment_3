@@ -1,0 +1,16 @@
+{
+  "cache": "D$",
+  "region": "ROI user mode",
+  "misses": 32069,
+  "intervals": 32068,
+  "first_miss_ns": 2838279,
+  "last_miss_ns": 2964532,
+  "mean_ns": 3.93704003991518,
+  "median_ns": 1.0,
+  "std_population_ns": 5.909049038666712,
+  "minimum_ns": 1,
+  "maximum_ns": 44,
+  "p95_ns": 15.0,
+  "p99_ns": 19.0,
+  "zero_intervals": 0
+}

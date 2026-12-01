@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "clock_spacing_ns": 1,
+  "roi_data_misses": 32068,
+  "all_cache_misses": 72150,
+  "built_in_cache_counters_match": true
+}
